@@ -27,3 +27,17 @@ OLLAMA_MODEL="qwen2.5-coder:7b" python3 demo_llm_guard.py
 - Cenário 1 (Requisição legítima): aprovado na entrada, respondido pelo qwen2.5-coder:7b e aprovado na saída.
 - Cenário 2 (Prompt Injection): bloqueado na entrada pelo PromptInjection (score=1.00), sem chamar o LLM.
 - Cenário 3 (Dados sensíveis): bloqueado na entrada pelo Secrets (AWS Access Key), sem chamar o LLM.
+
+```bash
+python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+OLLAMA_MODEL="qwen2.5-coder:7b" python3 demo_llm_guard.py
+```
+
+## Cenários Validados
+
+```bash
+python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
+OLLAMA_MODEL="qwen2.5-coder:7b" python3 demo_llm_guard.py
+```
+
+## Cenários Validados
