@@ -16,7 +16,7 @@ from llm_guard.input_scanners import Anonymize, Secrets, PromptInjection
 from llm_guard.output_scanners import NoRefusal, Sensitive
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:7b")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:latest")
 SKIP_LLM = os.getenv("SKIP_LLM") == "1"
 
 vault = Vault()
