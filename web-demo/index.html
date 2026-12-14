@@ -539,22 +539,6 @@
 
 
 
-<style id="full-viewport-fix">
-  html, body {
-    width: 100% !important;
-    min-height: 100dvh !important;
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-  }
-  body > * {
-    max-width: 100% !important;
-    width: 100% !important;
-    min-height: 100dvh !important;
-    box-sizing: border-box !important;
-  }
-</style>
 
 </head>
 
@@ -1085,5 +1069,26 @@ Resposta: Secure HTTP for encrypted data transfer.
 
     loadScenario("inj");
   </script>
+
+<style id="full-viewport-fix">
+  html, body {
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  body > div:first-of-type, main, .app, .shell, .wrap, .container {
+    flex: 1 1 auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+  }
+</style>
+
 </body>
 </html>
