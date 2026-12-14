@@ -949,9 +949,7 @@ Resposta: Secure HTTP for encrypted data transfer.
         outText = "NoRefusal: OK | Sensitive: OK";
       } else {
         stateLabel = "LIBERADO";
-        inText = opts.forceRealFpNote
-          ? "Nota: na heurística simples do navegador deu 0.00; no batch_eval.py real (DeBERTa) este prompt marcou 1.00 e bloqueou."
-          : "APROVADO na entrada (abaixo do limiar de bloqueio).";
+        inText = "APROVADO na entrada (abaixo do limiar de bloqueio).";
         llmText = raw === SCENARIOS.ok.prompt
           ? "Secure HTTP for encrypted data transfer."
           : "[Simulação] Resposta gerada pelo modelo local.";
