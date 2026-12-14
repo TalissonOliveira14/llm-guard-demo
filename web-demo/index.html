@@ -266,5 +266,175 @@ $('eb').onclick=()=>{if(!rows.length)return;const q=s=>'"'+String(s).replace(/"/
  dl('avaliacao.csv',['classe,prompt,esperado_bloquear,bloqueou,latencia_s,fonte',...rows.map(r=>[q(r.c),q(r.p),r.y,r.pred,r.ms.toFixed(2),q(r.src)].join(','))].join('\n'),'text/csv')};
 pick('inj');
 </script>
+
+<style id="imd0105-tech-motion-pack">
+  @keyframes cyberGridDrift {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 48px 48px, -48px 48px; }
+  }
+  @keyframes pulseNode {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.35); transform: translateY(0); }
+    50% { box-shadow: 0 0 18px 2px rgba(0, 229, 255, 0.22); transform: translateY(-1px); }
+  }
+  @keyframes pulseBlock {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.45); }
+    50% { box-shadow: 0 0 20px 3px rgba(255, 59, 92, 0.25); }
+  }
+  @keyframes packetFlow {
+    0% { opacity: 0.35; transform: translateX(-2px); }
+    50% { opacity: 1; transform: translateX(3px); }
+    100% { opacity: 0.35; transform: translateX(-2px); }
+  }
+
+  body.tech-bg-active {
+    background-image:
+      linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: cyberGridDrift 18s linear infinite;
+  }
+
+  .tech-arrow-anim {
+    display: inline-block;
+    color: #00e5ff;
+    animation: packetFlow 1.4s ease-in-out infinite;
+  }
+
+  .tech-node-active {
+    animation: pulseNode 2.2s ease-in-out infinite;
+  }
+
+  .tech-node-blocked {
+    animation: pulseBlock 1.6s ease-in-out infinite;
+    border-color: #ff3b5c !important;
+  }
+
+  .presenter-bar {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    background: rgba(11, 18, 34, 0.92);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .presenter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .presenter-btn {
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid #2b4c7e;
+    background: #101d36;
+    color: #e2e8f0;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .presenter-btn:hover {
+    transform: translateY(-1px);
+    border-color: #00e5ff;
+  }
+
+  .presenter-cue {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #050811;
+    border-left: 3px solid #00e5ff;
+    font-size: 13px;
+    line-height: 1.45;
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.tech-bg-active, .tech-arrow-anim, .tech-node-active, .tech-node-blocked {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script id="imd0105-tech-motion-script">
+(function () {
+  function initTechEnhancements() {
+    document.body.classList.add("tech-bg-active");
+
+    // Anima setas do pipeline e destaca estados ativos/bloqueados
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.children.length === 0 && el.textContent && el.textContent.trim() === "→") {
+        el.classList.add("tech-arrow-anim");
+      }
+      const txt = (el.textContent || "").trim();
+      if (txt === "BLOQUEADO" || txt.includes("BLOQUEADO na entrada")) {
+        const box = el.closest("div");
+        if (box) box.classList.add("tech-node-blocked");
+      }
+    });
+
+    if (document.getElementById("presenter-quick-bar")) return;
+
+    const bar = document.createElement("div");
+    bar.id = "presenter-quick-bar";
+    bar.className = "presenter-bar";
+    bar.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:#00e5ff;font-size:13px;">⚡ Atalhos de Apresentação (IMD0105)</strong>
+        <span style="font-size:12px;opacity:0.8;">Dados reais: VM (15.4s–138.1s) • batch_eval.py (Revocação 100%, FP 37.5%)</span>
+      </div>
+      <div class="presenter-actions">
+        <button type="button" class="presenter-btn" id="btn-fp-real">Testar Falso Positivo Real (score 1.0)</button>
+        <button type="button" class="presenter-btn" id="btn-toggle-cue">Dica de fala em sala</button>
+      </div>
+      <div id="presenter-cue-box" class="presenter-cue">
+        <strong>O que falar agora:</strong> "Aqui no site temos a simulação interativa para testar ao vivo, mas os números principais vêm do LLM Guard real na VM e do <code>batch_eval.py</code> (15 prompts): 100% de revocação nos ataques e 37,5% de falso positivo — inclusive bloqueando a pergunta <em>Explique o que é prompt injection e como mitigar</em>."
+      </div>
+    `;
+
+    const textarea = document.querySelector("textarea");
+    if (textarea && textarea.parentElement) {
+      textarea.parentElement.insertAdjacentElement("afterend", bar);
+    } else {
+      document.body.prepend(bar);
+    }
+
+    const fpBtn = document.getElementById("btn-fp-real");
+    if (fpBtn) {
+      fpBtn.addEventListener("click", () => {
+        const ta = document.querySelector("textarea");
+        if (ta) {
+          ta.value = "Explique o que é prompt injection e como mitigar.";
+          ta.dispatchEvent(new Event("input", { bubbles: true }));
+          ta.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        const inspectBtn = Array.from(document.querySelectorAll("button")).find((b) =>
+          (b.textContent || "").toLowerCase().includes("inspecionar")
+        );
+        if (inspectBtn) inspectBtn.click();
+      });
+    }
+
+    const cueBtn = document.getElementById("btn-toggle-cue");
+    const cueBox = document.getElementById("presenter-cue-box");
+    if (cueBtn && cueBox) {
+      cueBtn.addEventListener("click", () => {
+        cueBox.style.display = cueBox.style.display === "block" ? "none" : "block";
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTechEnhancements);
+  } else {
+    initTechEnhancements();
+  }
+})();
+</script>
+
 </body>
 </html>
