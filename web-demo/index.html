@@ -633,11 +633,6 @@
 
             <div class="quick-row">
               <button class="chip-btn" onclick="triggerRealFalsePositiveCase()">Atalho: Caso falso positivo real (15 prompts)</button>
-              <button class="chip-btn" onclick="toggleSpeakerNote()">Dica de fala</button>
-            </div>
-
-            <div class="notice-box" id="speakerBox" style="display:none;">
-              <strong>Fala sugerida:</strong> "Este painel web roda uma simulação no navegador para testar cenários ao vivo e mostrar o pipeline. Já os números oficiais do trabalho vêm dos 4 testes na VM e do <code>batch_eval.py</code> com 15 prompts reais."
             </div>
 
             <div class="ctrl-box secondary-panel" style="margin-top:10px;margin-bottom:0;">
@@ -837,11 +832,6 @@ Resposta: Secure HTTP for encrypted data transfer.
 
     function toggleCleanMode() {
       document.body.classList.toggle("presentation-clean");
-    }
-
-    function toggleSpeakerNote() {
-      const el = document.getElementById("speakerBox");
-      el.style.display = el.style.display === "none" ? "block" : "none";
     }
 
     function pulseScanBeam() {
