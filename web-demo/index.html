@@ -846,7 +846,7 @@ Resposta: Secure HTTP for encrypted data transfer.
       const btn = document.getElementById("sc-" + key);
       if (btn) btn.classList.add("active");
       document.getElementById("promptBox").value = SCENARIOS[key].prompt;
-      inspectPrompt("Cenário base (" + SCENARIOS[key].vmTime + ")");
+      inspectPrompt("Cenário base — " + SCENARIOS[key].vmTime);
     }
 
     function triggerRealFalsePositiveCase() {
